@@ -9,50 +9,58 @@ body {
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
-
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
 }
 
 
 /* Style the header */
 header {
   background-color: #281a41;
-  padding: 30px;
-  text-align: center;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   font-size: 35px;
   color: white;
 }
 
-
-nav {
-  float: left;
-  width: 30%;
-  height: 300px; 
-  background: #524949;
-  padding: 20px;
+header h1 {
+  margin: 0;
 }
 
+nav {
+  display: flex;
+  align-items: center;
+}
 
 nav ul {
   list-style-type: none;
   padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 20px;
 }
 
 /* Make navigation links fill the whole list item so it's clickable */
 nav ul li {
-  margin-bottom: 8px;
+  margin-bottom: 0;
 }
 
 nav ul li a {
   display: block;
-  padding: 10px 12px;
+  padding: 10px 15px;
   color: #ffffff;
   text-decoration: none;
   border-radius: 4px;
+  font-size: 16px;
 }
 
 nav ul li a:hover,
 nav ul li a:focus {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.15);
   cursor: pointer;
 }
 
@@ -65,19 +73,134 @@ nav ul li a:focus {
   vertical-align: middle;
   margin-right: 10px;
 }
-article {
-  float: left;
-  padding: 20px;
-  width: 70%;
-  background-color: #f1f1f1;
-  height: 300px; 
+
+/* Hero section profile picture */
+.hero-profile-pic {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.856);
+  margin-bottom: 20px;
 }
 
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, rgba(40, 26, 65, 0.85), rgba(82, 73, 73, 0.85)), url("images%20(10).jpg") center/cover;
+  color: white;
+  padding: 80px 40px;
+  text-align: center;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.hero-content h2 {
+  font-size: 48px;
+  margin: 0 0 15px 0;
+  font-weight: bold;
+}
+
+.hero-content p {
+  font-size: 20px;
+  margin: 0 0 30px 0;
+  opacity: 0.9;
+}
+
+/* Call-to-Action Buttons */
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background-color: #ffffff;
+  color: #281a41;
+}
+
+.btn-primary:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Highlights Section */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 60px 40px;
+  background-color: #f1f1f1;
+  flex: 1;
+}
+
+.highlight-card {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.highlight-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.highlight-card h3 {
+  color: #281a41;
+  font-size: 24px;
+  margin-top: 0;
+}
+
+.highlight-card p {
+  color: #666;
+  line-height: 1.6;
+}
+article {
+  padding: 20px;
+  width: 100%;
+  background-color: #f1f1f1;
+  min-height: 300px;
+  flex: 1;
+}
 
 section::after {
   content: "";
   display: table;
   clear: both;
+}
+
+section {
+  flex: 1;
 }
 
 
@@ -86,15 +209,50 @@ footer {
   padding: 10px;
   text-align: center;
   color: white;
-  position: absolute;
-  bottom: 0;
   width: 100%;
+  margin-top: auto;
 }
 
 
 @media (max-width: 600px) {
-  nav, article {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav ul {
+    flex-direction: column;
     width: 100%;
-    height: auto;
+  }
+
+  nav ul li a {
+    width: 100%;
+  }
+
+  .hero {
+    padding: 40px 20px;
+    min-height: auto;
+  }
+
+  .hero-content h2 {
+    font-size: 32px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .highlights {
+    grid-template-columns: 1fr;
+    padding: 40px 20px;
   }
 }
